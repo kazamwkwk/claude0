@@ -1,6 +1,6 @@
 <x-layout title="Data Pakaian">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-bold text-stone-900">Data Pakaian</h1>
+        <h1 class="text-2xl font-bold text-slate-900">Data Pakaian</h1>
         <a href="{{ route('admin.pakaian.create') }}" class="btn btn-primary">+ Tambah pakaian</a>
     </div>
 
@@ -17,8 +17,8 @@
 
     <div class="card overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-stone-200">
-                <thead class="bg-stone-50">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-blue-50">
                     <tr>
                         <th class="th">Pakaian</th>
                         <th class="th">Kategori</th>
@@ -27,13 +27,13 @@
                         <th class="th"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-stone-100">
+                <tbody class="divide-y divide-slate-100">
                     @forelse ($pakaian as $item)
                         <tr>
                             <td class="td">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ $item->gambar_src }}" alt="" class="h-12 w-12 rounded-lg object-cover">
-                                    <span class="font-medium text-stone-900">{{ $item->pakaian_nama }}</span>
+                                    <span class="font-medium text-slate-900">{{ $item->pakaian_nama }}</span>
                                 </div>
                             </td>
                             <td class="td">{{ $item->kategori?->kategori_pakaian_nama }}</td>
@@ -50,7 +50,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="td text-center text-stone-500">Data pakaian tidak ditemukan.</td></tr>
+                        <tr><td colspan="5" class="td text-center text-slate-500">Data pakaian tidak ditemukan.</td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-md">
         <form method="POST" action="{{ route('admin.kategori.update', $kategori) }}" class="card space-y-4 p-6">
             @csrf @method('PUT')
-            <h1 class="text-xl font-bold text-stone-900">Edit kategori</h1>
+            <h1 class="text-xl font-bold text-slate-900">Edit kategori</h1>
             <div>
                 <label class="label" for="nama">Nama kategori</label>
                 <input id="nama" name="nama" value="{{ old('nama', $kategori->kategori_pakaian_nama) }}" class="input">

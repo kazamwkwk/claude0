@@ -1,13 +1,13 @@
 <x-layout title="Metode Pembayaran">
-    <h1 class="mb-4 text-2xl font-bold text-stone-900">Metode Pembayaran</h1>
+    <h1 class="mb-4 text-2xl font-bold text-slate-900">Metode Pembayaran</h1>
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-3 lg:col-span-2">
             @forelse ($metode as $item)
                 <div class="card flex items-center justify-between gap-3 p-4">
                     <div>
-                        <p class="font-bold text-stone-900">{{ $item->metode_pembayaran_jenis }}</p>
-                        <p class="text-sm text-stone-500">{{ $item->metode_pembayaran_jenis === 'COD' ? 'Bayar di tempat saat barang diterima' : $item->metode_pembayaran_nomor }}</p>
+                        <p class="font-bold text-slate-900">{{ $item->metode_pembayaran_jenis }}</p>
+                        <p class="text-sm text-slate-500">{{ $item->metode_pembayaran_jenis === 'COD' ? 'Bayar di tempat saat barang diterima' : $item->metode_pembayaran_nomor }}</p>
                     </div>
                     <div class="flex gap-2">
                         <a href="{{ route('metode-pembayaran.edit', $item) }}" class="btn btn-outline btn-sm">Edit</a>
@@ -18,13 +18,13 @@
                     </div>
                 </div>
             @empty
-                <div class="card p-8 text-center text-stone-500">Belum ada metode pembayaran. Tambahkan lewat form di samping.</div>
+                <div class="card p-8 text-center text-slate-500">Belum ada metode pembayaran. Tambahkan lewat form di samping.</div>
             @endforelse
         </div>
 
         <form method="POST" action="{{ route('metode-pembayaran.store') }}" class="card h-fit space-y-4 p-5">
             @csrf
-            <h2 class="font-bold text-stone-900">Tambah metode</h2>
+            <h2 class="font-bold text-slate-900">Tambah metode</h2>
             <div>
                 <label class="label" for="jenis">Jenis</label>
                 <select id="jenis" name="jenis" class="input">

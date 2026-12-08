@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-md">
         <form method="POST" action="{{ route('metode-pembayaran.update', $metode) }}" class="card space-y-4 p-6">
             @csrf @method('PUT')
-            <h1 class="text-xl font-bold text-stone-900">Edit metode pembayaran</h1>
+            <h1 class="text-xl font-bold text-slate-900">Edit metode pembayaran</h1>
             <div>
                 <label class="label" for="jenis">Jenis</label>
                 <select id="jenis" name="jenis" class="input">

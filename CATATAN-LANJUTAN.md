@@ -10,7 +10,7 @@ Pembayaran: pembeli pilih metode, admin konfirmasi manual. Kirim hanya file yang
 - Status pesanan: Menunggu Konfirmasi > Diproses > Dikirim > Selesai / Dibatalkan (stok kembali)
 - Laporan penjualan + unduh CSV; dashboard hanya menghitung pendapatan yang sah
 
-- Tampilan disamakan: header THRIFT.MLG, hero gelap, sidebar admin, font Plus Jakarta Sans
+- Desain sendiri (TIDAK meniru teman): putih salju, biru, ungu; tanpa hero gelap; filter katalog di samping; menu admin di atas
 - Login admin terpisah di /admin/login (/login hanya untuk pembeli)
 
 ## Cara pasang
@@ -22,4 +22,4 @@ Pembayaran: pembeli pilih metode, admin konfirmasi manual. Kirim hanya file yang
 ## Belum / belum dicek
 - Diuji dengan SQLite, belum MySQL
 - Tampilan dicek di browser untuk beranda, login admin, dashboard; halaman lain belum dilihat
-- Slider gambar di hero tugas teman tidak dibuat
+- Nama toko di header mengikuti APP_NAME di .env

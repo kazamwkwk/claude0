@@ -3,8 +3,8 @@
         <form method="POST" action="{{ route('register.action') }}" class="card space-y-4 p-6">
             @csrf
             <div>
-                <h1 class="text-2xl font-bold text-stone-900">Buat akun</h1>
-                <p class="text-sm text-stone-500">Daftar sebagai pembeli di Toko Thrift.</p>
+                <h1 class="text-2xl font-bold text-slate-900">Buat akun</h1>
+                <p class="text-sm text-slate-500">Daftar sebagai pembeli di Toko Thrift.</p>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -45,7 +45,7 @@
                 </div>
             </div>
             <button class="btn btn-primary w-full">Daftar</button>
-            <p class="text-center text-sm text-stone-500">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-amber-700 hover:underline">Masuk</a></p>
+            <p class="text-center text-sm text-slate-500">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-violet-700 hover:underline">Masuk</a></p>
         </form>
     </div>
 </x-layout>

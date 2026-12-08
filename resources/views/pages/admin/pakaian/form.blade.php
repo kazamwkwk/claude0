@@ -7,7 +7,7 @@
             @csrf
             @if ($edit) @method('PUT') @endif
 
-            <h1 class="text-xl font-bold text-stone-900">{{ $edit ? 'Edit pakaian' : 'Tambah pakaian' }}</h1>
+            <h1 class="text-xl font-bold text-slate-900">{{ $edit ? 'Edit pakaian' : 'Tambah pakaian' }}</h1>
 
             <div>
                 <label class="label" for="nama">Nama pakaian</label>

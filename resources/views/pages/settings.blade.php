@@ -1,11 +1,11 @@
 <x-layout title="Pengaturan Akun">
-    <h1 class="mb-4 text-2xl font-bold text-stone-900">Pengaturan Akun</h1>
+    <h1 class="mb-4 text-2xl font-bold text-slate-900">Pengaturan Akun</h1>
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="card h-fit p-5 text-center">
-            <img src="{{ $user->profil_src }}" alt="Foto profil" class="mx-auto h-32 w-32 rounded-full object-cover ring-4 ring-amber-100">
-            <p class="mt-3 font-bold text-stone-900">{{ $user->user_fullname }}</p>
-            <p class="text-sm text-stone-500">{{ '@'.$user->user_username }} &middot; {{ $user->user_level }}</p>
+            <img src="{{ $user->profil_src }}" alt="Foto profil" class="mx-auto h-32 w-32 rounded-full object-cover ring-4 ring-violet-100">
+            <p class="mt-3 font-bold text-slate-900">{{ $user->user_fullname }}</p>
+            <p class="text-sm text-slate-500">{{ '@'.$user->user_username }} &middot; {{ $user->user_level }}</p>
 
             <form method="POST" action="{{ route('pengaturan.foto') }}" enctype="multipart/form-data" class="mt-4 space-y-2 text-left">
                 @csrf
@@ -25,7 +25,7 @@
         <div class="space-y-6 lg:col-span-2">
             <form method="POST" action="{{ route('pengaturan.profil') }}" class="card space-y-4 p-5">
                 @csrf @method('PATCH')
-                <h2 class="font-bold text-stone-900">Data profil</h2>
+                <h2 class="font-bold text-slate-900">Data profil</h2>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
                         <label class="label" for="username">Username</label>
@@ -58,7 +58,7 @@
 
             <form method="POST" action="{{ route('pengaturan.password') }}" class="card space-y-4 p-5">
                 @csrf @method('PATCH')
-                <h2 class="font-bold text-stone-900">Ganti password</h2>
+                <h2 class="font-bold text-slate-900">Ganti password</h2>
                 <div>
                     <label class="label" for="password_lama">Password lama</label>
                     <input id="password_lama" type="password" name="password_lama" class="input">

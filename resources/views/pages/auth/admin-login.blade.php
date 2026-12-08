@@ -2,8 +2,8 @@
     <form method="POST" action="{{ route('admin.login.action') }}" class="card space-y-4 p-8">
         @csrf
         <div class="text-center">
-            <p class="text-xs font-bold uppercase text-amber-600">Thrift.Admin</p>
-            <h1 class="text-2xl font-extrabold text-stone-900">Portal Administrator</h1>
+            <p class="text-xs font-bold uppercase text-violet-600">Panel Admin</p>
+            <h1 class="text-2xl font-extrabold text-slate-900">Portal Administrator</h1>
         </div>
         <div>
             <label class="label" for="username">Username admin</label>

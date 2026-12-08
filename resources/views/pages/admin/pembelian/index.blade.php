@@ -1,5 +1,5 @@
 <x-layout title="Data Pembelian">
-    <h1 class="mb-4 text-2xl font-bold text-stone-900">Data Pembelian</h1>
+    <h1 class="mb-4 text-2xl font-bold text-slate-900">Data Pembelian</h1>
 
     <form method="GET" class="mb-4 flex gap-3">
         <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama / username pembeli..." class="input">
@@ -14,8 +14,8 @@
 
     <div class="card overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-stone-200">
-                <thead class="bg-stone-50">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-blue-50">
                     <tr>
                         <th class="th">No.</th>
                         <th class="th">Pembeli</th>
@@ -27,11 +27,11 @@
                         <th class="th"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-stone-100">
+                <tbody class="divide-y divide-slate-100">
                     @forelse ($pembelian as $item)
                         <tr>
                             <td class="td font-semibold">#{{ $item->pembelian_id }}</td>
-                            <td class="td">{{ $item->user->user_fullname }} <span class="text-stone-400">({{ $item->user->user_username }})</span></td>
+                            <td class="td">{{ $item->user->user_fullname }} <span class="text-slate-400">({{ $item->user->user_username }})</span></td>
                             <td class="td whitespace-nowrap">{{ $item->pembelian_tanggal->format('d M Y H:i') }}</td>
                             <td class="td">{{ $item->metodePembayaran?->metode_pembayaran_jenis }}</td>
                             <td class="td whitespace-nowrap">{{ $item->pembelian_status }}</td>
@@ -40,7 +40,7 @@
                             <td class="td text-right"><a href="{{ route('admin.pembelian.show', $item) }}" class="btn btn-outline btn-sm">Detail</a></td>
                         </tr>
                     @empty
-                        <tr><td colspan="8" class="td text-center text-stone-500">Belum ada data pembelian.</td></tr>
+                        <tr><td colspan="8" class="td text-center text-slate-500">Belum ada data pembelian.</td></tr>
                     @endforelse
                 </tbody>
             </table>

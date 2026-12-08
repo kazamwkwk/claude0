@@ -1,13 +1,13 @@
 <x-layout title="Riwayat Pembelian">
-    <h1 class="mb-4 text-2xl font-bold text-stone-900">Riwayat Pembelian</h1>
+    <h1 class="mb-4 text-2xl font-bold text-slate-900">Riwayat Pembelian</h1>
 
     @if ($pembelian->isEmpty())
-        <div class="card p-10 text-center text-stone-500">Kamu belum pernah melakukan pembelian.</div>
+        <div class="card p-10 text-center text-slate-500">Kamu belum pernah melakukan pembelian.</div>
     @else
         <div class="card overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-stone-200">
-                    <thead class="bg-stone-50">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-blue-50">
                         <tr>
                             <th class="th">No. Pembelian</th>
                             <th class="th">Tanggal</th>
@@ -18,7 +18,7 @@
                             <th class="th"></th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-stone-100">
+                    <tbody class="divide-y divide-slate-100">
                         @foreach ($pembelian as $item)
                             <tr>
                                 <td class="td font-semibold">#{{ $item->pembelian_id }}</td>
