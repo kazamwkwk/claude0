@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\KondisiController as AdminKondisiController;
+use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
+use App\Http\Controllers\Admin\UkuranController as AdminUkuranController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KategoriController as AdminKategoriController;
 use App\Http\Controllers\Admin\PakaianController as AdminPakaianController;
@@ -32,6 +35,8 @@ Route::middleware('guest')->group(function () {
     Route::controller(LoginController::class)->group(function () {
         Route::get('/login', 'index')->name('login');
         Route::post('/login', 'action')->name('login.action');
+        Route::get('/admin/login', 'admin')->name('admin.login');
+        Route::post('/admin/login', 'adminAction')->name('admin.login.action');
     });
 
     Route::controller(RegisterController::class)->group(function () {
@@ -78,6 +83,8 @@ Route::middleware('auth')->group(function () {
         Route::controller(PembelianController::class)->prefix('/pembelian')->name('pembelian.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/{pembelian}', 'show')->name('show');
+            Route::patch('/{pembelian}/batal', 'batal')->name('batal');
+            Route::patch('/{pembelian}/terima', 'terima')->name('terima');
         });
 
         Route::resource('metode-pembayaran', MetodePembayaranController::class)
@@ -104,7 +111,19 @@ Route::middleware('auth')->group(function () {
         Route::controller(AdminPembelianController::class)->prefix('/pembelian')->name('pembelian.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/{pembelian}', 'show')->name('show');
+            Route::patch('/{pembelian}/status', 'status')->name('status');
         });
+
+        Route::resource('ukuran', AdminUkuranController::class)
+            ->parameters(['ukuran' => 'ukuran'])
+            ->only(['index', 'store', 'update', 'destroy']);
+
+        Route::resource('kondisi', AdminKondisiController::class)
+            ->parameters(['kondisi' => 'kondisi'])
+            ->only(['index', 'store', 'update', 'destroy']);
+
+        Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/export', [AdminLaporanController::class, 'export'])->name('laporan.export');
 
         Route::get('/pengguna', [AdminPenggunaController::class, 'index'])->name('pengguna.index');
     });

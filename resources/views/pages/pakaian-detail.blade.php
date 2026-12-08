@@ -7,6 +7,7 @@
             <span class="text-xs font-semibold uppercase tracking-wide text-amber-700">{{ $pakaian->kategori?->kategori_pakaian_nama }}</span>
             <h1 class="mt-1 text-2xl font-bold text-stone-900">{{ $pakaian->pakaian_nama }}</h1>
             <p class="mt-3 text-3xl font-bold text-stone-900">Rp {{ number_format($pakaian->pakaian_harga, 0, ',', '.') }}</p>
+            <p class="mt-2 text-sm text-stone-600">{{ collect([$pakaian->ukuran?->ukuran_pakaian_nama, $pakaian->kondisi?->kondisi_barang_nama])->filter()->implode(' · ') }}</p>
             <p class="mt-2 text-sm {{ $pakaian->pakaian_stok > 0 ? 'text-green-700' : 'text-red-600' }}">
                 {{ $pakaian->pakaian_stok > 0 ? 'Stok tersedia: '.$pakaian->pakaian_stok : 'Stok habis' }}
             </p>

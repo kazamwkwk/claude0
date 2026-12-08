@@ -27,6 +27,18 @@
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
+                @foreach ([['ukuran', 'Ukuran', 'ukuran_pakaian', \App\Models\UkuranPakaian::all()], ['kondisi', 'Kondisi', 'kondisi_barang', \App\Models\KondisiBarang::all()]] as [$nama, $label, $tabel, $pilihan])
+                    <div>
+                        <label class="label" for="{{ $nama }}_id">{{ $label }}</label>
+                        <select id="{{ $nama }}_id" name="{{ $nama }}_id" class="input">
+                            <option value="">- Pilih {{ strtolower($label) }} -</option>
+                            @foreach ($pilihan as $item)
+                                <option value="{{ $item->getKey() }}" @selected(old($nama.'_id', $pakaian->{'pakaian_'.$tabel.'_id'}) == $item->getKey())>{{ $item->{$tabel.'_nama'} }}</option>
+                            @endforeach
+                        </select>
+                        <x-error name="{{ $nama }}_id" />
+                    </div>
+                @endforeach
                 <div>
                     <label class="label" for="harga">Harga (Rp)</label>
                     <input id="harga" type="number" min="0" name="harga" value="{{ old('harga', $pakaian->pakaian_harga) }}" class="input">

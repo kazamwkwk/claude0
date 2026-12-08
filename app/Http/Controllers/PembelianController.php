@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pembelian;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -26,5 +27,23 @@ class PembelianController extends Controller
         $pembelian->load(['detail.pakaian', 'metodePembayaran']);
 
         return view('pages.pembelian.show', ['pembelian' => $pembelian]);
+    }
+
+    public function batal(Request $request, Pembelian $pembelian): RedirectResponse
+    {
+        abort_unless((int) $pembelian->pembelian_user_id === (int) $request->user()->user_id, 404);
+
+        return $pembelian->ubahStatus([Pembelian::MENUNGGU], Pembelian::BATAL)
+            ? back()->with('success', 'Pesanan dibatalkan.')
+            : back()->with('error', 'Pesanan sudah tidak bisa dibatalkan.');
+    }
+
+    public function terima(Request $request, Pembelian $pembelian): RedirectResponse
+    {
+        abort_unless((int) $pembelian->pembelian_user_id === (int) $request->user()->user_id, 404);
+
+        return $pembelian->ubahStatus([Pembelian::DIKIRIM], Pembelian::SELESAI)
+            ? back()->with('success', 'Pesanan selesai. Terima kasih!')
+            : back()->with('error', 'Pesanan belum dikirim.');
     }
 }

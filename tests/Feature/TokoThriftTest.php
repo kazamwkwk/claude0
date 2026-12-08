@@ -40,7 +40,7 @@ it('menampilkan katalog untuk tamu', function () {
 });
 
 it('mengarahkan tamu ke halaman login saat membuka area admin', function () {
-    $this->get('/admin')->assertRedirect('/login');
+    $this->get('/admin')->assertRedirect('/admin/login');
 });
 
 it('melarang pengguna biasa membuka area admin', function () {
@@ -67,4 +67,54 @@ it('membuat pembelian dari keranjang dan mengurangi stok', function () {
     expect($pakaian->fresh()->pakaian_stok)->toBe(3);
     $this->assertDatabaseHas('pembelian', ['pembelian_total_harga' => 100000]);
     $this->assertDatabaseHas('pembelian_detail', ['pembelian_detail_jumlah' => 2]);
+});
+
+it('menjalankan alur konfirmasi manual sampai selesai dan masuk laporan', function () {
+    $pakaian = buatPakaian(5);
+    $user = buatUser('Pengguna');
+    $admin = buatUser('Admin');
+    $metode = $user->metodePembayaran()->create(['metode_pembayaran_jenis' => 'COD']);
+
+    $this->actingAs($user)->post(route('cart.add', $pakaian), ['jumlah' => 2]);
+    $this->post(route('checkout.store'), ['metode_pembayaran_id' => $metode->getKey()]);
+    $pesanan = $user->pembelian()->first();
+    expect($pesanan->pembelian_status)->toBe('Menunggu Konfirmasi');
+    $this->get(route('pembelian.show', $pesanan))->assertOk();
+    $this->get(route('pembelian.index'))->assertOk();
+
+    $this->actingAs($admin)->patch(route('admin.pembelian.status', $pesanan), ['status' => 'Diproses']);
+    $this->patch(route('admin.pembelian.status', $pesanan), ['status' => 'Dikirim']);
+    $this->actingAs($user)->patch(route('pembelian.terima', $pesanan));
+    expect($pesanan->fresh()->pembelian_status)->toBe('Selesai');
+
+    $this->actingAs($admin)->get(route('admin.laporan.index'))->assertOk()->assertSee('100.000');
+    expect($this->get(route('admin.laporan.export'))->streamedContent())->toContain('Selesai');
+    foreach (['admin.dashboard', 'admin.pembelian.index', 'admin.ukuran.index', 'admin.kondisi.index', 'admin.pakaian.create'] as $rute) {
+        $this->get(route($rute))->assertOk();
+    }
+    $this->get(route('admin.pembelian.show', $pesanan))->assertOk();
+});
+
+it('mengembalikan stok sekali saja saat pesanan dibatalkan', function () {
+    $pakaian = buatPakaian(5);
+    $user = buatUser('Pengguna');
+    $metode = $user->metodePembayaran()->create(['metode_pembayaran_jenis' => 'COD']);
+
+    $this->actingAs($user)->post(route('cart.add', $pakaian), ['jumlah' => 2]);
+    $this->post(route('checkout.store'), ['metode_pembayaran_id' => $metode->getKey()]);
+    $pesanan = $user->pembelian()->first();
+    $this->patch(route('pembelian.batal', $pesanan));
+    $this->patch(route('pembelian.batal', $pesanan));
+
+    expect($pakaian->fresh()->pakaian_stok)->toBe(5);
+});
+
+it('memisahkan login admin dan pembeli', function () {
+    buatUser('Admin');
+    $data = ['username' => 'admin', 'password' => 'rahasia123'];
+
+    $this->post('/login', $data);
+    $this->assertGuest();
+    $this->post('/admin/login', $data)->assertRedirect('/admin');
+    $this->assertAuthenticated();
 });

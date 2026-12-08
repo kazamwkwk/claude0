@@ -10,6 +10,7 @@
         <span class="text-xs font-medium uppercase tracking-wide text-amber-700">{{ $pakaian->kategori?->kategori_pakaian_nama }}</span>
         <a href="{{ route('pakaian.show', $pakaian) }}" class="mt-1 line-clamp-2 font-semibold text-stone-900 hover:text-amber-700">{{ $pakaian->pakaian_nama }}</a>
         <p class="mt-1 text-base font-bold text-stone-900">Rp {{ number_format($pakaian->pakaian_harga, 0, ',', '.') }}</p>
+        <p class="text-xs text-stone-500">{{ collect([$pakaian->ukuran?->ukuran_pakaian_nama, $pakaian->kondisi?->kondisi_barang_nama])->filter()->implode(' · ') }}</p>
         <p class="text-xs text-stone-500">Stok: {{ $pakaian->pakaian_stok }}</p>
 
         <div class="mt-3 flex-1"></div>

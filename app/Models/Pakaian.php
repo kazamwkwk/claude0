@@ -23,6 +23,8 @@ class Pakaian extends Model
         'pakaian_harga',
         'pakaian_stok',
         'pakaian_gambar_url',
+        'pakaian_ukuran_pakaian_id',
+        'pakaian_kondisi_barang_id',
     ];
 
     protected function casts(): array
@@ -55,6 +57,16 @@ class Pakaian extends Model
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(KategoriPakaian::class, 'pakaian_kategori_pakaian_id', 'kategori_pakaian_id');
+    }
+
+    public function ukuran(): BelongsTo
+    {
+        return $this->belongsTo(UkuranPakaian::class, 'pakaian_ukuran_pakaian_id', 'ukuran_pakaian_id');
+    }
+
+    public function kondisi(): BelongsTo
+    {
+        return $this->belongsTo(KondisiBarang::class, 'pakaian_kondisi_barang_id', 'kondisi_barang_id');
     }
 
     public function detail(): HasMany

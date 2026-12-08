@@ -19,5 +19,17 @@
         </div>
     </div>
 
+    <div class="card mb-4 flex flex-wrap items-center gap-2 p-4">
+        <p class="mr-auto text-sm">Status: <strong>{{ $pembelian->pembelian_status }}</strong></p>
+        @foreach ($pembelian->pilihanAdmin() as $status)
+            <form method="POST" action="{{ route('admin.pembelian.status', $pembelian) }}" data-confirm="Ubah status pesanan?">
+                @csrf @method('PATCH')
+                <input type="hidden" name="status" value="{{ $status }}">
+                <button class="btn btn-sm {{ $status === 'Dibatalkan' ? 'btn-danger' : 'btn-primary' }}">
+                    {{ ['Diproses' => 'Konfirmasi & proses', 'Dikirim' => 'Tandai dikirim', 'Dibatalkan' => 'Batalkan'][$status] }}
+                </button>
+            </form>
+        @endforeach
+    </div>
     <x-pembelian-detail :pembelian="$pembelian" />
 </x-layout>

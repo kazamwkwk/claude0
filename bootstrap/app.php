@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'level' => CheckLevel::class,
         ]);
 
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
+            ? route('admin.login')
+            : route('login'));
+
         // Pengguna yang sudah login dan membuka halaman login/register
         $middleware->redirectUsersTo(function (Request $request) {
             return $request->user()?->isAdmin()

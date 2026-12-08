@@ -45,6 +45,8 @@ class PakaianController extends Controller
             'pakaian_nama' => $data['nama'],
             'pakaian_harga' => $data['harga'],
             'pakaian_stok' => $data['stok'],
+            'pakaian_ukuran_pakaian_id' => $data['ukuran_id'] ?? null,
+            'pakaian_kondisi_barang_id' => $data['kondisi_id'] ?? null,
             'pakaian_gambar_url' => $request->hasFile('gambar')
                 ? Media::store($request->file('gambar'), 'pakaian')
                 : 'images/placeholder-pakaian.svg',
@@ -70,6 +72,8 @@ class PakaianController extends Controller
             'pakaian_nama' => $data['nama'],
             'pakaian_harga' => $data['harga'],
             'pakaian_stok' => $data['stok'],
+            'pakaian_ukuran_pakaian_id' => $data['ukuran_id'] ?? null,
+            'pakaian_kondisi_barang_id' => $data['kondisi_id'] ?? null,
         ];
 
         if ($request->hasFile('gambar')) {

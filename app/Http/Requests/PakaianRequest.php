@@ -18,6 +18,8 @@ class PakaianRequest extends FormRequest
             'kategori_id' => ['required', 'integer', 'exists:kategori_pakaian,kategori_pakaian_id'],
             'harga' => ['required', 'integer', 'min:0', 'max:100000000'],
             'stok' => ['required', 'integer', 'min:0', 'max:100000'],
+            'ukuran_id' => ['nullable', 'integer', 'exists:ukuran_pakaian,ukuran_pakaian_id'],
+            'kondisi_id' => ['nullable', 'integer', 'exists:kondisi_barang,kondisi_barang_id'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }

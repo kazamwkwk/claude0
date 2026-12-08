@@ -11,7 +11,9 @@ class HomeController extends Controller
 {
     public function index(Request $request): View
     {
-        $pakaian = Pakaian::with('kategori')
+        $pakaian = Pakaian::with(['kategori', 'ukuran', 'kondisi'])
+            ->when($request->query('ukuran'), fn ($q, $id) => $q->where('pakaian_ukuran_pakaian_id', $id))
+            ->when($request->query('kondisi'), fn ($q, $id) => $q->where('pakaian_kondisi_barang_id', $id))
             ->cari($request->query('q'))
             ->filterKategori($request->query('kategori'))
             ->orderByDesc('pakaian_id')

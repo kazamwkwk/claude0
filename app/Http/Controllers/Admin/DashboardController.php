@@ -16,7 +16,7 @@ class DashboardController extends Controller
             'jumlahPakaian' => Pakaian::count(),
             'jumlahPengguna' => User::where('user_level', 'Pengguna')->count(),
             'jumlahPembelian' => Pembelian::count(),
-            'totalPendapatan' => (int) Pembelian::sum('pembelian_total_harga'),
+            'totalPendapatan' => (int) Pembelian::pendapatan()->sum('pembelian_total_harga'),
             'pembelianTerbaru' => Pembelian::with('user')
                 ->orderByDesc('pembelian_id')
                 ->limit(5)
