@@ -1,12 +1,12 @@
 <x-layout :title="$pakaian->pakaian_nama">
-    <a href="{{ route('home') }}" class="mb-4 inline-block text-sm text-slate-500 hover:text-slate-800">&larr; Kembali ke katalog</a>
+    <nav class="mb-4 text-sm text-slate-500"><a href="{{ route('home') }}" class="hover:text-violet-700">Katalog</a> <span class="mx-1">/</span> <span class="text-slate-800">{{ $pakaian->pakaian_nama }}</span></nav>
 
-    <div class="card grid gap-6 p-4 sm:p-6 md:grid-cols-2">
-        <img src="{{ $pakaian->gambar_src }}" alt="{{ $pakaian->pakaian_nama }}" class="aspect-square w-full rounded-xl bg-slate-100 object-cover">
+    <div class="card grid gap-8 p-4 sm:p-8 md:grid-cols-[1.1fr_1fr]">
+        <img src="{{ $pakaian->gambar_src }}" alt="{{ $pakaian->pakaian_nama }}" class="aspect-[4/5] w-full rounded-2xl bg-blue-50 object-cover">
         <div class="flex flex-col">
-            <span class="text-xs font-semibold uppercase tracking-wide text-violet-700">{{ $pakaian->kategori?->kategori_pakaian_nama }}</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">{{ $pakaian->kategori?->kategori_pakaian_nama }}</span>
             <h1 class="mt-1 text-2xl font-bold text-slate-900">{{ $pakaian->pakaian_nama }}</h1>
-            <p class="mt-3 text-3xl font-bold text-slate-900">Rp {{ number_format($pakaian->pakaian_harga, 0, ',', '.') }}</p>
+            <p class="mt-3 w-fit rounded-2xl bg-gradient-to-r from-blue-50 to-violet-100 px-4 py-2 text-3xl font-black text-violet-700">Rp {{ number_format($pakaian->pakaian_harga, 0, ',', '.') }}</p>
             <p class="mt-2 text-sm text-slate-600">{{ collect([$pakaian->ukuran?->ukuran_pakaian_nama, $pakaian->kondisi?->kondisi_barang_nama])->filter()->implode(' · ') }}</p>
             <p class="mt-2 text-sm {{ $pakaian->pakaian_stok > 0 ? 'text-green-700' : 'text-red-600' }}">
                 {{ $pakaian->pakaian_stok > 0 ? 'Stok tersedia: '.$pakaian->pakaian_stok : 'Stok habis' }}

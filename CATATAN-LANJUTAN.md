@@ -10,7 +10,7 @@ Pembayaran: pembeli pilih metode, admin konfirmasi manual. Kirim hanya file yang
 - Status pesanan: Menunggu Konfirmasi > Diproses > Dikirim > Selesai / Dibatalkan (stok kembali)
 - Laporan penjualan + unduh CSV; dashboard hanya menghitung pendapatan yang sah
 
-- Desain sendiri (TIDAK meniru teman): putih salju, biru, ungu; tanpa hero gelap; filter katalog di samping; menu admin di atas
+- Desain sendiri (TIDAK meniru teman): putih salju, biru, ungu. Publik: header dengan kolom cari + banner terang + chip kategori + filter horizontal + kartu 4:5 berlabel harga. Admin: sidebar terang bergrup. Login/daftar: layar terbagi (panel gradasi + form)
 - Login admin terpisah di /admin/login (/login hanya untuk pembeli)
 
 ## Cara pasang
@@ -21,5 +21,5 @@ Pembayaran: pembeli pilih metode, admin konfirmasi manual. Kirim hanya file yang
 
 ## Belum / belum dicek
 - Diuji dengan SQLite, belum MySQL
-- Tampilan dicek di browser untuk beranda, login admin, dashboard; halaman lain belum dilihat
+- Tampilan belum dicek di browser (hanya build CSS berhasil); cek semua halaman setelah npm run build
 - Nama toko di header mengikuti APP_NAME di .env
